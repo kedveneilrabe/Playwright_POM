@@ -1,11 +1,14 @@
+import { createPublicKey } from 'node:crypto';
 import { test, expect } from '../fixtures/testFixtures';
 import { todoData } from '../testdata/todoData';
 
 // TC01 – Add single todo
-test('Add new Todo @TC01 @Smoke', async ({ homePage }) => {
+test('Add new Todo @TC01 @Smoke', async ({ homePage, page}) => {
     const todoText = todoData.todoText;
-
+    
     await homePage.addTodo(todoText);
+    await page.pause();
+    
 });
 
 
@@ -21,4 +24,10 @@ test('Mark Todo as Completed @TC03 @Smoke', async ({ homePage }) => {
     const todoText = todoData.todoText;
 
     await homePage.completedTodo(todoText);
+    
 });
+
+
+
+
+
